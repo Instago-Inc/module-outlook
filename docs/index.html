@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>outlook Documentation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .intro {
+        font-size: 16px;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #cbd5f5;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+      a {
+        color: #93c5fd;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .code {
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>module/outlook - V8 module</h1>
+      <p class="intro">Send Outlook emails with a small, focused helper that keeps workflows simple. It handles message construction and attachments so you can concentrate on the content.</p>
+      <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
+      <div class="section">
+        <h2>Technical reference</h2>
+        <h1>module/outlook - V8 module</h1>
+<p>Send Outlook emails with a small, focused helper that keeps workflows simple. It handles message construction and attachments so you can concentrate on the content.</p>
+<p>This module is designed for Instago&#x27;s V8 runtime. Learn more at https://instago.ai.</p>
+<h2>Technical reference</h2>
+<h3>Exports</h3>
+<ul>
+<li><code>send({ to, subject, html, text, attachments, userId, saveToSentItems, auth, debug, workflow })</code></li>
+</ul>
+<h3>Usage</h3>
+<ul>
+<li><code>to</code> can be a string email or an array of emails.</li>
+<li><code>html</code> takes precedence when provided; otherwise <code>text</code> is used.</li>
+<li><code>attachments</code> entries accept <code>{ name, path | dataBase64 | contentBytesBase64, contentType }</code>.</li>
+<li><code>userId</code> routes the message to <code>/users/{userId}/sendMail</code>; omit to send via <code>/me/sendMail</code>.</li>
+<li>Returns <code>{ ok, data, status }</code> on success or <code>{ ok, error, status }</code> on failure.</li>
+</ul>
+<h3>Configuration</h3>
+<ul>
+<li>No module-specific env keys.</li>
+<li>Pass <code>auth</code> when you need to override Graph auth handling for this call.</li>
+</ul>
+<h3>Examples</h3>
+<p>Send a basic email</p>
+<pre class="code"><code>
+const outlook = require(&#x27;outlook@latest&#x27;);
+
+await outlook.send({
+  to: &#x27;user@example.com&#x27;,
+  subject: &#x27;Hello from workflow&#x27;,
+  text: &#x27;Plain text body&#x27;
+});
+</code></pre>
+<p>Send with HTML and an attachment from storage</p>
+<pre class="code"><code>
+const outlook = require(&#x27;outlook@latest&#x27;);
+
+await outlook.send({
+  to: [&#x27;user@example.com&#x27;],
+  subject: &#x27;Report&#x27;,
+  html: &#x27;&lt;strong&gt;See attached.&lt;/strong&gt;&#x27;,
+  attachments: [
+    { name: &#x27;report.pdf&#x27;, path: &#x27;reports/report.pdf&#x27;, contentType: &#x27;application/pdf&#x27; }
+  ]
+});
+</code></pre>
+      </div>
+      
+    </main>
+  </body>
+</html>

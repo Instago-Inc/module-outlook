@@ -1,5 +1,5 @@
-const t = require('utest@1.0.0');
-const outlook = require('outlook@1.0.0');
+const t = require('utest@latest');
+const outlook = require('outlook@latest');
 
 t.test('send requires recipient', async () => {
   const r = await outlook.send({ subject: 'x', text: 'y' });

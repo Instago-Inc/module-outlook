@@ -1,29 +1,30 @@
-# @instago/outlook
+# module/outlook - V8 module
 
-Send Outlook mail through Microsoft Graph without hand-coding requests. Reuse your Graph credentials and call a single function to email recipients with optional attachments.
+Send Outlook emails with a small, focused helper that keeps workflows simple. It handles message construction and attachments so you can concentrate on the content.
 
-- Version: 1.0.0
-- Entry: index.js
-- Exports: `{ send }`
-- Dependencies: `graph@1.0.0`, `b64@1.0.0`, `json@1.0.0`, `log@1.0.0`, `env@1.0.0`, `sys.storage.get` (for attachments), `sys.http.fetch`
-- Env: supply Graph creds via `graph@1.0.0` (tenant/clientId/clientSecret/refreshToken or accessToken)
+This module is designed for Instago's V8 runtime. Learn more at https://instago.ai.
 
-## API
-- `send({ to, subject, html?, text?, attachments?, userId?, saveToSentItems?, auth?, debug?, workflow? })`
-  - `attachments`: `[{ name, path? | dataBase64? | contentBytesBase64?, contentType? }]`
-  - If `userId` provided, uses `/users/{id}/sendMail`; otherwise `/me/sendMail`.
+## Technical reference
 
-## Example
+### Exports
+- `send({ to, subject, html, text, attachments, userId, saveToSentItems, auth, debug, workflow })`
+
+### Usage
+- `to` can be a string email or an array of emails.
+- `html` takes precedence when provided; otherwise `text` is used.
+- `attachments` entries accept `{ name, path | dataBase64 | contentBytesBase64, contentType }`.
+- `userId` routes the message to `/users/{userId}/sendMail`; omit to send via `/me/sendMail`.
+- Returns `{ ok, data, status }` on success or `{ ok, error, status }` on failure.
+
+### Configuration
+- No module-specific env keys.
+- Pass `auth` when you need to override Graph auth handling for this call.
+
+### Examples
+
+Send a basic email
 ```js
-const graph = require('graph@1.0.0');
-const outlook = require('outlook@1.0.0');
-
-graph.configure({
-  tenant: env.graph.tenant,
-  clientId: env.graph.clientId,
-  clientSecret: env.graph.clientSecret,
-  refreshToken: env.graph.refreshToken
-});
+const outlook = require('outlook@latest');
 
 await outlook.send({
   to: 'user@example.com',
@@ -32,6 +33,16 @@ await outlook.send({
 });
 ```
 
-## Notes
-- Uses Graph under the hood; ensure the account has mail.send permissions.
-- Returns `{ ok, data|error, status }`. Attachments can be provided from storage paths or base64; pass `workflow: true` to opt out.
+Send with HTML and an attachment from storage
+```js
+const outlook = require('outlook@latest');
+
+await outlook.send({
+  to: ['user@example.com'],
+  subject: 'Report',
+  html: '<strong>See attached.</strong>',
+  attachments: [
+    { name: 'report.pdf', path: 'reports/report.pdf', contentType: 'application/pdf' }
+  ]
+});
+```

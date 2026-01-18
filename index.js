@@ -6,10 +6,10 @@
 // - If userId provided, POST /users/{userId}/sendMail, else /me/sendMail (delegated).
 
 (function(){
-  const graph = require('graph@1.0.0');
-  const b64 = require('b64@1.0.0');
-  const j = require('json@1.0.0');
-  const log = require('log@1.0.0').create('outlook');
+  const graph = require('graph@latest');
+  const b64 = require('b64@latest');
+  const j = require('json@latest');
+  const log = require('log@latest').create('outlook');
 
   async function readBase64(path, opts){
     const storage = sys.storage.get('outlook', opts);
